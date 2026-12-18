@@ -1,0 +1,41 @@
+name: Bookstore CI and Render
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP and load the lab catalogue
+        run: |
+          docker compose config --quiet
+          docker build -t de03php:local .
+          docker run --rm de03php:local php -l index.php
+          docker run --rm de03php:local php -l config.php
+          docker run --rm de03php:local php index.php > /tmp/bookstore.html
+          test "$(grep -c '<article' /tmp/bookstore.html)" = 25
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deployment
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::Set RENDER_DEPLOY_HOOK_URL and merge the PR or run this workflow again on main. No deployment sent."
+            echo "Render deploy skipped. Missing hook." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 60 --request POST "$HOOK" --output /dev/null
+          echo "Request accepted. Verify the deployment in Render Events." >> "$GITHUB_STEP_SUMMARY"
