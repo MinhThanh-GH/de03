@@ -34,6 +34,7 @@ try {
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <h1>Xin chào 123</h1>
 <main id="container">
     <header>
         <strong><svg aria-hidden="true" width="30" height="28" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 7Q9 3 2 4v18q7-1 13 3 6-4 13-3V4Q21 3 15 7v18"/></svg> Bookstore</strong>
