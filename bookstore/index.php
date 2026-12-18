@@ -10,7 +10,12 @@ try {
     $obj = ketNoi();
     $sql = 'SELECT masach, tensach, hinh, gia FROM sach';
     $params = [];
-    // TIM_KIEM
+    $q = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
+    if ($q !== '') {
+        $sql .= " WHERE masach = ? OR tensach LIKE ? ESCAPE '!'";
+        $key = strtr($q, ['!' => '!!', '%' => '!%', '_' => '!_']);
+        $params = [$q, '%' . $key . '%'];
+    }
     $stm = $obj->prepare($sql . ' ORDER BY masach');
     $stm->execute($params);
     $data = $stm->fetchAll(PDO::FETCH_ASSOC);
@@ -36,7 +41,10 @@ try {
     </header>
     <section class="tools">
         <h1>Danh mục sách <small><?= count($data) ?></small></h1>
-        <!-- FORM_TIM_KIEM -->
+        <form method="get">
+            <input type="search" name="q" value="<?= h($q) ?>" aria-label="Tên hoặc mã sách" placeholder="Nhập tên hoặc mã sách">
+            <button type="submit">Tìm sách</button>
+        </form>
     </section>
     <?php if (!$data): ?>
         <p>Không tìm thấy sách. <a href="./">Xem tất cả</a></p>
