@@ -1,0 +1,35 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #fcfaf5; color: #183e35; font: 16px Arial, sans-serif }
+#container { width: min(92%, 1180px); margin: auto; padding-bottom: 48px }
+header, header strong, .tools, .meta, form { display: flex; align-items: center; justify-content: space-between }
+header { border-bottom: 1px solid #c5d0c6; padding: 22px 0 }
+header strong { font: bold 28px Georgia, serif; gap: 10px }
+header span, .meta span { font-size: 12px; letter-spacing: 1.6px; font-weight: bold }
+.tools { margin: 32px 0 26px; flex-wrap: wrap; gap: 18px }
+h1 { margin: 0; font: bold clamp(30px, 4vw, 44px) Georgia, serif; letter-spacing: -1.2px }
+small { font: bold 15px Arial, sans-serif; background: #e3ecdf; padding: 6px 10px; border-radius: 18px; vertical-align: middle; letter-spacing: 0 }
+.books { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 205px),1fr)); gap: 36px 20px }
+.book { max-width: 320px }
+.cover { display: grid; place-items: center; height: 260px; background: #ecebe2; border-radius: 8px }
+.book:nth-child(3n+2) .cover { background: #e5ece7 }
+.book:nth-child(3n+3) .cover { background: #f5e9dc }
+.cover img { height: 78%; max-width: 82%; max-height: 204px; object-fit: contain; filter: drop-shadow(3px 6px 5px #37291833) }
+.meta { margin: 15px 0 8px }
+.meta span { color: #597066 }
+.meta b { color: #a04827; font-size: 15px }
+h2 { font-size: 17px; line-height: 1.4; margin: 0; font-weight: 600 }
+form { width: min(100%, 355px) }
+input, button { padding: 12px 14px; font: inherit; border: 1px solid #acbdb4 }
+input { min-width: 0; flex: 1; border-radius: 7px 0 0 7px }
+button { border-color: #183e35; border-radius: 0 7px 7px 0; background: #183e35; color: white; cursor: pointer }
+button:hover { background: #316151 }
+a { color: #183e35 }
+@media (max-width: 510px) {
+    header span { display: none }
+    .books { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 14px }
+    .cover { height: 190px }
+    .cover img { max-height: 150px }
+    .meta { flex-wrap: wrap; gap: 4px }
+    h2 { font-size: 15px }
+    form { width: 100% }
+}
